@@ -3,7 +3,8 @@ from charakter import Charakter
 class Arena():
     def __init__(self, arena_name: str):
         #TODO: Ein leers Dicitonary für Kampfteilnehmer erstellen
-        pass
+        self.arena_name = arena_name
+        self.kaempfer : dict[str, Charakter] = {}
 
     def kaempfer_beitreten(self, held: Charakter):
         # TODO: Kampfer in das dictionary aufnehmen

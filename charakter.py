@@ -2,38 +2,60 @@ from abc import ABC, abstractmethod
 
 class Charakter(ABC):
     def __init__(self, name: str, max_hp: int):
-        pass
+        self.name = name
+        self.max_hp = max_hp
+        self.hp = max_hp
 
     @property
     def hp(self):
         # getter für die Lebensanzeige
-        pass
+        return self._hp
 
     @hp.setter
     def hp(self, wert):
         # setter für die Lebensanzeige
-        pass
+        if wert < 0:
+            self._hp = 0            # Ein Char hat nie negative HP, sondern bei 0 ist er besiegt
+        elif wert > self.max_hp:    # verhindert Heilung über dem Maximalwert
+            self._hp = self.max_hp
+        else:
+            self._hp = wert
 
     def ist_lebendig(self) -> bool:
         # soll überprüfen, ob der Charakter lebt
-        pass
+        return self._hp > 0
 
     @abstractmethod
     def angriff(self) -> int:
-        # der verursachte Schaden bei einem Angriff
+        # der verursachte Schaden bei einem Angriff; abstrakte Methode weil jeder Angriff macht unterschiedlich viel Schaden
         pass
 
     def __str__(self) -> str:
         # ein print des Status z.B. (BESIEGT)
-        pass
+        if self.ist_lebendig():
+            return f"{self.name} [HP: {self.hp}/{self.max_hp}]"
+        else:
+            return f"{self.name} [HP: {self.hp}/{self.max_hp}] (BESIEGT)"
 
 class Krieger(Charakter):
-    def __init__(self, name, max_hp, ruestung):
+    def __init__(self, name: str, max_hp: int, ruestung: int):
         super().__init__(name, max_hp)
         self.ruestung = ruestung
 
     def angriff(self):
         # Methode muss überschrieben werden
-        pass
+        return 25
 
-    
+class Magier(Charakter):
+    def __init__(self, name: str, max_hp: int, mana: int):
+        super().__init__(name, max_hp)
+        self.mana = mana
+
+    def angriff(self):
+        # Wenn Mana Anzeige voll ist, wird großer Schaden angerichtet
+        if self.mana >= 10:
+            self.mana -= 10
+            return 40
+        else:
+            self.mana += 2
+            return 5
