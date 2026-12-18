@@ -67,7 +67,7 @@ class Magier(Charakter):
         # Wenn Mana Anzeige voll ist, wird großer Schaden angerichtet
         if self.mana >= 10:
             self.mana -= 10
-            return 20
+            return 40
         else:
             self.mana += 4
-            return 5
+            return 20
