@@ -31,11 +31,12 @@ class Charakter(ABC):
         pass
 
     def __str__(self) -> str:
-        # ein print des Status z.B. (BESIEGT)
-        if self.ist_lebendig():
-            return f"{self.name} [HP: {self.hp}/{self.max_hp}]"
-        else:
-            return f"{self.name} [HP: {self.hp}/{self.max_hp}] (BESIEGT)"
+        # Falls der Charakter einem Krieger entspricht
+        if isinstance(self, Krieger)
+            return f"{self.name} [HP: {self.hp}/{self.max_hp}] [Rüstung: {self.ruestung}]"
+        # Falls der Charakter einem Magier entspricht
+        elif isinstance(self, Magier):
+            return f"{self.name} [HP: {self.hp}/{self.max_hp}] [Mana: {self.mana}]"
 
 class Krieger(Charakter):
     def __init__(self, name: str, max_hp: int, ruestung: int):
@@ -44,7 +45,7 @@ class Krieger(Charakter):
 
     def angriff(self):
         # Methode muss überschrieben werden
-        return 25
+        return 15
 
 class Magier(Charakter):
     def __init__(self, name: str, max_hp: int, mana: int):
@@ -55,7 +56,7 @@ class Magier(Charakter):
         # Wenn Mana Anzeige voll ist, wird großer Schaden angerichtet
         if self.mana >= 10:
             self.mana -= 10
-            return 40
+            return 20
         else:
             self.mana += 2
             return 5
