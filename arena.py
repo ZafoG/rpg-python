@@ -46,13 +46,22 @@ class Arena():
         roher_schaden = attack_char.angriff()
         # Schaden, der ein wenig geringer ausfällt, falls eine Rüstung vorhanden ist
         endschaden = Arena.schaden_berechnen(roher_schaden, defense_char)
-        defense_char.hp -= endschaden
-        print(f"{attack_char.name} fügt {defense_char.name} {endschaden} Schaden zu! ({defense_char})")
+        if isinstance(defense_char, Krieger):
+            if endschaden > defense_char.ruestung:
+                rest_schaden = endschaden - defense_char.ruestung
+                defense_char.ruestung = 0
+                defense_char.hp -= rest_schaden
+            else:
+                defense_char.ruestung = defense_char.ruestung - endschaden
+        else:
+            defense_char.hp -= endschaden
 
-        if isinstance(attack_char, Krieger):
-            attack_char.anzahl_getroffen()
         if isinstance(defense_char, Krieger):
             defense_char.anzahl_getroffen()
+            
+        print(f"{attack_char.name} fügt {defense_char.name} {endschaden} Schaden zu! ({defense_char})")
+
+        
 
     def rangliste(self) -> list[Charakter]:
         return sorted(self.kaempfer.values(), key=lambda held: held.hp, reverse=True)
