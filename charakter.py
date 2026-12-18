@@ -32,11 +32,13 @@ class Charakter(ABC):
 
     def __str__(self) -> str:
         # Falls der Charakter einem Krieger entspricht
-        if isinstance(self, Krieger)
+        if isinstance(self, Krieger):
             return f"{self.name} [HP: {self.hp}/{self.max_hp}] [Rüstung: {self.ruestung}]"
         # Falls der Charakter einem Magier entspricht
         elif isinstance(self, Magier):
             return f"{self.name} [HP: {self.hp}/{self.max_hp}] [Mana: {self.mana}]"
+        else:
+            return f"{self.name} [HP: {self.hp}/{self.max_hp}]"
 
 class Krieger(Charakter):
     def __init__(self, name: str, max_hp: int, ruestung: int):
