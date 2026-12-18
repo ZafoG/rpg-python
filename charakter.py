@@ -48,7 +48,7 @@ class Krieger(Charakter):
         self.max_ruestung = ruestung
 
     def anzahl_getroffen(self):
-        if self.schlagzaehler < 3:
+        if self.schlagzaehler < 2:
             self.schlagzaehler += 1
         else:
             self.ruestung = self.max_ruestung
