@@ -41,13 +41,16 @@ if __name__ == "__main__":
     for platz, held in enumerate(wald.rangliste(), start=1):
         print(f"Platz {platz}: {held}")
 
+    # Abgrenzung für die Übersicht im Terminal
+    print("##################################################")
+
     print("Duell 2: Arthur gegen Thor")
 
     kampfstadion = Arena("Kampfstadion")
     print("Kampfstadion erstellt")
 
-    arthur = Krieger("Arthur", 100, 5)
-    thor = Magier("Thor", 100, 9)
+    arthur = Krieger("Arthur", 300, 5)
+    thor = Magier("Thor", 350, 9)
     print("Krieger Arthur und Magier Thor erstellt")
 
     kampfstadion.kaempfer_beitreten(arthur)
@@ -59,6 +62,7 @@ if __name__ == "__main__":
     print(thor)
     while arthur.ist_lebendig() and thor.ist_lebendig():
         kampfstadion.duell_runde(thor.name, arthur.name)
+        print(arthur.schlagzaehler)
     #    Falls Thor noch steht, schlägt er zurück
         if thor.ist_lebendig():
             kampfstadion.duell_runde(arthur.name, thor.name)
