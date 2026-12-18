@@ -49,5 +49,10 @@ class Arena():
         defense_char.hp -= endschaden
         print(f"{attack_char.name} fügt {defense_char.name} {endschaden} Schaden zu! ({defense_char})")
 
+        if isinstance(attack_char, Krieger):
+            attack_char.anzahl_getroffen()
+        if isinstance(defense_char, Krieger):
+            defense_char.anzahl_getroffen()
+
     def rangliste(self) -> list[Charakter]:
         return sorted(self.kaempfer.values(), key=lambda held: held.hp, reverse=True)
