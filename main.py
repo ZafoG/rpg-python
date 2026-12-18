@@ -47,7 +47,7 @@ if __name__ == "__main__":
     print("Kampfstadion erstellt")
 
     arthur = Krieger("Arthur", 100, 5)
-    thor = Magier("Thor", 100, 10)
+    thor = Magier("Thor", 100, 9)
     print("Krieger Arthur und Magier Thor erstellt")
 
     kampfstadion.kaempfer_beitreten(arthur)
