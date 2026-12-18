@@ -60,5 +60,5 @@ class Magier(Charakter):
             self.mana -= 10
             return 20
         else:
-            self.mana += 2
+            self.mana += 4
             return 5
