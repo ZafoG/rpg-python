@@ -44,7 +44,16 @@ class Krieger(Charakter):
     def __init__(self, name: str, max_hp: int, ruestung: int):
         super().__init__(name, max_hp)
         self.ruestung = ruestung
+        self.schlagzaehler = 0
+        self.max_ruestung = ruestung
 
+    def anzahl_getroffen(self):
+        if self.schlagzaehler < 3:
+            self.schlagzaehler += 1
+        else:
+            self.ruestung = self.max_ruestung
+            self.schlagzaehler = 0
+    
     def angriff(self):
         # Methode muss überschrieben werden
         return 15
